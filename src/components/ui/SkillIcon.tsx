@@ -1,11 +1,7 @@
 import {
   Bot,
   Network,
-  Sparkles,
-  Trees,
-  Zap,
   Cable,
-  Cloud,
 } from 'lucide-react';
 
 /**
@@ -53,13 +49,6 @@ export const SkillIcon = ({ name }: { name: string }) => {
             strokeWidth="1.5"
             transform="rotate(120 12 12)"
           />
-        </svg>
-      );
-
-    case 'Next.js':
-      return (
-        <svg viewBox="0 0 24 24" className={`${cls} text-neutral-950 dark:text-white`} fill="currentColor" aria-hidden="true">
-          <path d="M12 2a10 10 0 1 0 6.5 17.6l-7.2-9.6v6.5H9.6V7.5h1.8l7.9 10.6A10 10 0 0 0 12 2zm3.2 11.4-1.6-2.1V7.5h1.6v5.9z" />
         </svg>
       );
 
@@ -179,20 +168,8 @@ export const SkillIcon = ({ name }: { name: string }) => {
         </svg>
       );
 
-    case 'AWS ML Foundations':
-      return <Cloud size={15} className="text-[#FF9900] shrink-0" />;
-
     case 'Multi-Agent Workflows':
       return <Bot size={15} className="text-cyan-500 shrink-0" />;
-
-    case 'XGBoost':
-      return <Zap size={15} className="text-amber-500 shrink-0" />;
-
-    case 'Random Forest':
-      return <Trees size={15} className="text-emerald-500 shrink-0" />;
-
-    case 'SHAP (XAI)':
-      return <Sparkles size={15} className="text-purple-500 shrink-0" />;
 
     case 'WebSockets':
       return <Cable size={15} className="text-sky-500 shrink-0" />;

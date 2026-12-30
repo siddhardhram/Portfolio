@@ -10,11 +10,7 @@ import { SkillIcon } from './ui/SkillIcon';
 const SKILLS = [
   'Python',
   'Multi-Agent Workflows',
-  'XGBoost',
-  'Random Forest',
-  'SHAP (XAI)',
   'React',
-  'Next.js',
   'JavaScript',
   'Tailwind CSS',
   'WebSockets',
@@ -30,7 +26,6 @@ const SKILLS = [
   'Git',
   'GitHub',
   'Postman',
-  'AWS ML Foundations',
 ];
 
 interface DropSpringProps {
