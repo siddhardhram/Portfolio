@@ -156,11 +156,23 @@ const Navigation = () => {
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-8 h-8 rounded-full border border-neutral-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            data-cursor={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            className="w-8 h-8 rounded-full border border-neutral-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
           >
-            {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ rotate: -80, scale: 0.5, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 80, scale: 0.5, opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center justify-center"
+              >
+                {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
 
           <Link
