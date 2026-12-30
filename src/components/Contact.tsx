@@ -98,7 +98,7 @@ const Contact = () => {
       icon: MapPin,
       label: 'Location',
       value: 'Bhimavaram, Andhra Pradesh, India',
-      href: '#',
+      href: undefined as string | undefined,
       description: 'Based in India, work globally'
     }
   ];
@@ -131,21 +131,23 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 relative overflow-hidden bg-white dark:bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-6xl font-bold text-black dark:text-white mb-8 tracking-tight animate-fade-in-up">
+    <section id="contact" className="py-10 relative overflow-hidden bg-white dark:bg-[#050505]">
+      <div className="max-w-2xl mx-auto px-5 sm:px-6 relative z-10">
+        <div className="mb-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400 mb-1.5">
+            Contact
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white tracking-tight mb-2">
             Get in Touch
           </h2>
-          <div className="w-24 h-1 bg-black dark:bg-white mx-auto mb-8 animate-scale-in"></div>
-          <p className="text-neutral-600 dark:text-neutral-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            Let's turn ideas into reality. Whether you're looking to build something extraordinary or just want to connect over code and coffee, I'm all ears.
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed">
+            Whether you&apos;re hiring for AI/ML or full-stack roles, collaborating on a build, or just connecting over code, I&apos;d love to hear from you.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-12 lg:gap-16">
-          {/* Enhanced Contact Information */}
-          <div className="lg:col-span-1 space-y-10 animate-fade-in-left">
+        <div className="space-y-8">
+          {/* Contact Information */}
+          <div className="space-y-6 animate-fade-in-left">
             <div>
               <h3 className="text-2xl font-semibold text-black dark:text-white mb-6 flex items-center gap-3">
                 <User className="text-black dark:text-white" size={24} />
@@ -161,22 +163,28 @@ const Contact = () => {
             <div className="space-y-4">
               {contactInfo.map((info, index) => {
                 const Icon = info.icon;
-                return (
-                  <a
-                    key={index}
-                    href={info.href}
-                    className="group flex items-center p-4 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl hover:border-cyan-500/50 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    <div className={`w-12 h-12 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-lg flex items-center justify-center group-hover:border-cyan-500 transition-colors duration-300 mr-4`}>
-                      <Icon className="text-black dark:text-white group-hover:text-cyan-500 transition-colors" size={20} />
+                const cardClass =
+                  'group flex items-center p-4 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-white/10 rounded-xl hover:border-cyan-500/50 transition-all duration-300';
+                const inner = (
+                  <>
+                    <div className="w-11 h-11 bg-white dark:bg-white/[0.04] border border-neutral-200 dark:border-white/10 rounded-lg flex items-center justify-center group-hover:border-cyan-500/60 transition-colors duration-300 mr-4 shrink-0">
+                      <Icon className="text-neutral-900 dark:text-white group-hover:text-cyan-500 transition-colors" size={18} />
                     </div>
-                    <div className="flex-1">
-                      <p className="text-neutral-500 dark:text-neutral-400 text-sm">{info.label}</p>
-                      <p className="text-black dark:text-white font-medium group-hover:text-cyan-500 transition-colors duration-300">{info.value}</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-neutral-500 dark:text-neutral-400 text-xs font-mono">{info.label}</p>
+                      <p className="text-neutral-950 dark:text-white font-medium text-sm truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors duration-300">{info.value}</p>
                       <p className="text-neutral-400 text-xs">{info.description}</p>
                     </div>
+                  </>
+                );
+                return info.href ? (
+                  <a key={index} href={info.href} className={cardClass}>
+                    {inner}
                   </a>
+                ) : (
+                  <div key={index} className={cardClass}>
+                    {inner}
+                  </div>
                 );
               })}
             </div>
@@ -213,8 +221,8 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Enhanced Contact Form */}
-          <div className="lg:col-span-2 animate-fade-in-right">
+          {/* Contact Form */}
+          <div className="animate-fade-in-right">
             {submitError && (
               <div className="mb-4 p-4 bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 flex items-center gap-2">
                 <AlertCircle size={20} />
@@ -341,8 +349,8 @@ const Contact = () => {
         {/* Enhanced Footer */}
         <div className="mt-20 pt-8 border-t border-neutral-200 dark:border-neutral-800 text-center animate-fade-in-up" style={{ animationDelay: '1s' }}>
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-neutral-500 dark:text-neutral-400">
-              © 2025 Siddhardha Ponnamanda. Built with React & TailwindCSS
+            <p className="text-neutral-500 dark:text-neutral-400 font-mono text-xs">
+              © {new Date().getFullYear()} Siddhardha Ponnamanda. Built with React &amp; Tailwind CSS
             </p>
             <div className="flex items-center gap-4 text-neutral-500 text-sm">
               <span>Siddhardha</span>

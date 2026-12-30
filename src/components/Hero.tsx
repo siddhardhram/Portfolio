@@ -1,206 +1,213 @@
-import { useState, useEffect, useRef } from 'react';
-import { Download, ExternalLink, Sparkles, Code, Zap, Trophy, Award, Target, type LucideIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowDownRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Check,
+  MapPin,
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 import profileImg from '../assests/profile.jpg';
-import { Button } from './ui/MovingBorderBtn';
-import { TypewriterEffect } from './ui/TypewriterEffect';
+import { GhostType, GlyphLottery, LetterSwap3D, LuminousType } from './ui/kinetic';
 
-interface FloatingIconProps {
-  icon: LucideIcon;
-  delay: number;
-  size?: number;
-  className?: string;
-}
+const ROLES = [
+  { text: 'AI / ML Engineer', className: 'text-neutral-700 dark:text-neutral-300' },
+  { text: 'Agentic Systems Builder', className: 'text-cyan-600 dark:text-cyan-400' },
+  { text: 'Full Stack Developer', className: 'text-neutral-700 dark:text-neutral-300' },
+  { text: 'Competitive ML Practitioner', className: 'text-cyan-600 dark:text-cyan-400' },
+];
 
-const Clock = () => {
-  const [time, setTime] = useState(new Date());
+const HIGHLIGHTS = [
+  { value: '9.12', suffix: '/10', label: 'CGPA' },
+  { value: '#3054', suffix: '', label: 'Amazon ML' },
+  { value: '1st', suffix: '', label: 'SAMAGRA 26' },
+  { value: '4x', suffix: '', label: 'Hackathons' },
+];
+
+const ClockIST = () => {
+  const [time, setTime] = useState(() => new Date());
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
+    const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
+  const formatted = time.toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 text-xs font-medium tabular-nums">
-      <span>{time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-    </div>
+    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-white/[0.04] border border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-neutral-400 text-[11px] font-mono tabular-nums">
+      <MapPin size={10} className="text-cyan-500" />
+      {formatted} IST
+    </span>
   );
 };
 
 const Hero = () => {
-  const [scrollY, setScrollY] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-  const scrollToSection = (id: string): void => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('ponnamandaram711@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = 'mailto:ponnamandaram711@gmail.com';
     }
   };
 
-  const FloatingIcon: React.FC<FloatingIconProps> = ({ icon: Icon, delay, size = 20, className = "" }) => (
-    <div
-      className={`absolute animate-bounce ${className}`}
-      style={{
-        animationDelay: `${delay}s`,
-        animationDuration: '3.5s',
-        transform: `translateY(${scrollY * 0.4}px)`,
-        transition: 'transform 0.1s ease-out'
-      }}
-    >
-      <Icon size={size} className="text-neutral-400/25 hover:text-cyan-500 transition-colors duration-300" />
-    </div>
-  );
-
-  const roles = [
-    { text: "AI / ML Engineer", className: "text-neutral-700 dark:text-neutral-300" },
-    { text: "Agentic Systems Builder", className: "text-cyan-600 dark:text-cyan-400" },
-    { text: "Full Stack Developer", className: "text-neutral-700 dark:text-neutral-300" },
-    { text: "Competitive ML Practitioner", className: "text-cyan-600 dark:text-cyan-400" },
-  ];
-
-  const highlights = [
-    { label: 'CGPA', value: '9.12 / 10', detail: 'SRKR Engineering College' },
-    { label: 'Amazon ML Challenge', value: 'Rank #3054', detail: 'F0.5 Score: 0.9197' },
-    { label: 'Hackathons', value: '4x National', detail: 'SIH 2025 Participant' },
-    { label: 'Innovation Conclave', value: '1st Prize Winner', detail: 'SAMAGRA 2026' },
-  ];
-
   return (
-    <section ref={heroRef} id="hero" className="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24 bg-white dark:bg-black">
-      {/* Background Decor */}
-      <div className="absolute inset-0 pointer-events-none" style={{ transform: `translateY(${scrollY * 0.2}px)` }}>
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-neutral-200/30 dark:bg-neutral-800/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl" />
+    <section
+      id="hero"
+      className="relative overflow-hidden pt-20 pb-8 md:pt-24 md:pb-10 bg-white dark:bg-[#050505]"
+    >
+      {/* Subtle Grid + Ambient Top Glow */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-pattern mask-radial-fade" />
+      <div className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 w-[520px] h-[240px] bg-gradient-to-b from-cyan-500/10 via-blue-500/5 to-transparent blur-3xl rounded-full" />
 
-        <FloatingIcon icon={Code} delay={0} className="top-16 left-12" />
-        <FloatingIcon icon={Zap} delay={1} className="top-28 right-24" />
-        <FloatingIcon icon={Sparkles} delay={2} className="bottom-24 left-32" />
-        <FloatingIcon icon={Target} delay={1.5} className="bottom-16 right-16" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left Text Column */}
-          <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-            
-            {/* Status badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Available for Roles & Internships
-              </div>
-              <Clock />
-            </div>
-
-            {/* Name */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 text-black dark:text-white leading-[1.1]">
-              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-black via-neutral-700 to-neutral-500 dark:from-white dark:via-neutral-200 dark:to-neutral-400 underline decoration-cyan-500 decoration-4 underline-offset-8">Siddhardha</span>
-            </h1>
-
-            {/* Animated Roles */}
-            <div className="h-10 text-xl sm:text-2xl font-semibold mb-6 flex items-center">
-              <TypewriterEffect
-                words={roles}
-                className="inline-block"
-                cursorClassName="text-cyan-500"
+      <div className="max-w-2xl mx-auto px-5 sm:px-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+        >
+          {/* Compact Avatar + Identity Header */}
+          <div className="flex items-center gap-4 mb-5">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900 p-0.5 shrink-0 shadow-sm">
+              <img
+                src={profileImg}
+                alt="P.S.R.L. Siddhardha"
+                className="w-full h-full object-cover object-center rounded-[14px]"
               />
             </div>
 
-            {/* Resume Summary */}
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-              Computer Science & AI-ML undergraduate (CGPA 9.12/10) at SRKR Engineering College. I build comfortably across autonomous agentic systems, machine learning pipelines, and real-time backend architectures—turning rough ideas into battle-tested systems that hold up under real data and real users.
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-10">
-              <Button
-                onClick={() => scrollToSection('projects')}
-                borderRadius="1.75rem"
-                className="bg-black text-white dark:bg-white dark:text-black font-semibold text-xs sm:text-sm hover:scale-105 transition-transform"
-                containerClassName="h-auto"
-              >
-                <span className="flex items-center gap-2 px-5 py-3">
-                  Featured Projects
-                  <ExternalLink size={15} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-[10px] font-medium">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                  </span>
+                  Open to collaborate
                 </span>
-              </Button>
+                <ClockIST />
+              </div>
 
-              <button
-                onClick={() => scrollToSection('achievements')}
-                className="px-5 py-3 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white text-xs sm:text-sm font-semibold hover:border-cyan-500 hover:text-cyan-500 dark:hover:text-cyan-400 transition-all flex items-center gap-2 hover:scale-105"
-              >
-                <Trophy size={16} className="text-amber-500" />
-                Achievements & Hackathons
-              </button>
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white leading-tight">
+                P.S.R.L. <LuminousType className="cursor-default">Siddhardha</LuminousType>
+              </h1>
 
-              <a
-                href="/resume.pdf"
-                download="P_S_R_L_Siddhardha_Resume.pdf"
-                className="px-5 py-3 rounded-full border-2 border-neutral-300 dark:border-neutral-700 text-black dark:text-white text-xs sm:text-sm font-semibold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all flex items-center gap-2 hover:scale-105"
-              >
-                <Download size={15} />
-                Resume
-              </a>
-            </div>
-          </div>
-
-          {/* Right Image Column */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative group">
-              {/* Outer decorative ring */}
-              <div className="absolute -inset-2 bg-gradient-to-r from-cyan-500/30 to-blue-500/30 rounded-full blur-xl opacity-60 group-hover:opacity-100 transition duration-700" />
-              
-              <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-84 lg:h-84 rounded-full overflow-hidden border-4 border-white dark:border-neutral-900 shadow-2xl">
-                <img
-                  src={profileImg}
-                  alt="P.S.R.L. Siddhardha"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              <div className="h-5 text-xs sm:text-sm font-medium mt-0.5 flex items-center font-mono">
+                <span className="text-cyan-500 mr-1.5">&gt;</span>
+                <GhostType
+                  words={ROLES}
+                  className="inline-flex"
+                  cursorClassName="bg-cyan-500"
                 />
               </div>
-
-              {/* Floating Mini-Badge */}
-              <div className="absolute -bottom-2 -left-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-3 shadow-lg flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
-                  <Award size={18} />
-                </div>
-                <div>
-                  <p className="text-[10px] text-neutral-400 font-semibold uppercase tracking-wider">Top Achievement</p>
-                  <p className="text-xs font-bold text-black dark:text-white">Amazon ML #3054</p>
-                </div>
-              </div>
             </div>
           </div>
-        </div>
 
-        {/* Executive Stats Strip */}
-        <div className="mt-14 pt-8 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {highlights.map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-neutral-50/80 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 text-center hover:border-cyan-500/40 transition-colors"
+          {/* Compact Bio */}
+          <p className="text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed mb-5">
+            Building autonomous agentic systems, machine learning pipelines, and real-time web apps.
+            AI &amp; ML undergraduate at{' '}
+            <span className="text-neutral-900 dark:text-neutral-200 font-medium">
+              SRKR Engineering College
+            </span>{' '}
+            — focused on clean systems that hold up under real data.
+          </p>
+
+          {/* Minimal Actions + Social Links Row */}
+          <div className="flex flex-wrap items-center gap-2 mb-7">
+            <button
+              type="button"
+              onClick={scrollToProjects}
+              data-cursor="Explore"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs font-medium hover:opacity-90 transition-opacity"
             >
-              <p className="text-xl sm:text-2xl font-extrabold text-black dark:text-white mb-0.5 tracking-tight">
-                {item.value}
+              <LetterSwap3D text="View Projects" />
+              <ArrowDownRight size={13} />
+            </button>
+
+            <a
+              href="/resume.pdf"
+              download="P_S_R_L_Siddhardha_Resume.pdf"
+              data-cursor="Download PDF"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-white/80 dark:bg-white/[0.03] text-neutral-900 dark:text-white text-xs font-medium hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+            >
+              <Download size={12} />
+              Resume
+            </a>
+
+            <span className="hidden sm:inline-block h-4 w-px bg-neutral-200 dark:bg-white/10 mx-1" />
+
+            <a
+              href="https://github.com/siddhardhram"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              data-cursor="GitHub"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors"
+            >
+              <Github size={13} />
+              <span className="hidden sm:inline">GitHub</span>
+            </a>
+            <a
+              href="https://linkedin.com/in/ponnamandasiddhardha"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              data-cursor="LinkedIn"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors"
+            >
+              <Linkedin size={13} />
+              <span className="hidden sm:inline">LinkedIn</span>
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label="Copy email"
+              data-cursor="Copy Email"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-neutral-600 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-neutral-100 dark:hover:bg-white/[0.06] transition-colors"
+            >
+              {copied ? <Check size={13} className="text-emerald-500" /> : <Mail size={13} />}
+              <span className="hidden sm:inline">{copied ? 'Copied' : 'Email'}</span>
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Compact Metrics Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.1, ease: 'easeOut' }}
+          className="grid grid-cols-4 rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-white/[0.02] overflow-hidden divide-x divide-neutral-200 dark:divide-white/10"
+        >
+          {HIGHLIGHTS.map((item, idx) => (
+            <div key={item.label} className="px-3 py-3 text-center">
+              <p className="font-display text-base sm:text-lg font-bold tracking-tight text-neutral-950 dark:text-white tabular-nums">
+                <GlyphLottery text={item.value} duration={900 + idx * 120} />
+                <span className="text-[10px] font-medium text-neutral-400 dark:text-neutral-500">
+                  {item.suffix}
+                </span>
               </p>
-              <p className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-0.5">
+              <p className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-0.5 truncate">
                 {item.label}
-              </p>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                {item.detail}
               </p>
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
