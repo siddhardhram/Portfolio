@@ -88,39 +88,54 @@ const Projects = () => {
                   <Link
                     to={`/project/${project.id}`}
                     data-cursor="Read Details"
-                    className="group relative h-full rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-neutral-950/75 p-4 flex flex-col justify-between overflow-hidden hover:border-cyan-500/50 transition-all duration-200"
+                    className="group relative h-full rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-neutral-950/75 flex flex-col justify-between overflow-hidden hover:border-cyan-500/50 transition-all duration-200"
                   >
-                    <div
-                      className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent} opacity-35 group-hover:opacity-80 transition-opacity duration-200`}
-                    />
-
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <div className="w-7 h-7 rounded-lg bg-white dark:bg-white/[0.04] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
-                          <Icon size={14} />
-                        </div>
+                    {/* Preview Diagram */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090b0f] border-b border-neutral-200/70 dark:border-white/[0.08]">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} architecture diagram`}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                        {project.demo && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/90 text-neutral-950 shadow-sm backdrop-blur-sm">
+                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-950/70 animate-pulse" />
+                            Live
+                          </span>
+                        )}
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-medium border ${project.statusColor}`}
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-medium border backdrop-blur-md bg-neutral-950/70 text-white border-white/15`}
                         >
                           {project.status}
                         </span>
                       </div>
-
-                      <h3 className="font-display text-sm sm:text-base font-bold text-neutral-950 dark:text-white tracking-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                        {project.title}
-                      </h3>
-
-                      <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1.5 line-clamp-3">
-                        {project.shortSummary}
-                      </p>
                     </div>
 
-                    <div className="relative z-10 mt-4 pt-3 border-t border-neutral-200/70 dark:border-white/[0.08] flex items-center justify-between text-[11px] font-medium text-neutral-600 dark:text-neutral-400 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                      <span>Details</span>
-                      <ArrowRight
-                        size={12}
-                        className="group-hover:translate-x-0.5 transition-transform"
-                      />
+                    <div className="relative z-10 p-4 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-6 h-6 rounded-md bg-white dark:bg-white/[0.05] border border-neutral-200 dark:border-white/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0">
+                            <Icon size={12} />
+                          </div>
+                          <h3 className="font-display text-sm sm:text-base font-bold text-neutral-950 dark:text-white tracking-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors truncate">
+                            {project.title}
+                          </h3>
+                        </div>
+
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                          {project.shortSummary}
+                        </p>
+                      </div>
+
+                      <div className="mt-3.5 pt-2.5 border-t border-neutral-200/70 dark:border-white/[0.08] flex items-center justify-between text-[11px] font-medium text-neutral-600 dark:text-neutral-400 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                        <span>{project.demo ? 'Details & Live Demo' : 'Details'}</span>
+                        <ArrowRight
+                          size={12}
+                          className="group-hover:translate-x-0.5 transition-transform"
+                        />
+                      </div>
                     </div>
                   </Link>
                 </motion.div>

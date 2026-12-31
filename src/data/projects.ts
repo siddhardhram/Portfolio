@@ -7,6 +7,12 @@ import {
   Globe,
   type LucideIcon,
 } from 'lucide-react';
+import agentixImg from '../assests/projects/agentix.jpg';
+import amazonMlImg from '../assests/projects/amazon-ml.jpg';
+import timetableImg from '../assests/projects/timetable.jpg';
+import nebulaSketchImg from '../assests/projects/nebula-sketch.jpg';
+import agriyieldImg from '../assests/projects/agriyield.jpg';
+import offlinePaymentImg from '../assests/projects/offline-payment.jpg';
 
 export interface ProjectHighlight {
   title: string;
@@ -28,6 +34,8 @@ export interface Project {
   tech: string[];
   github: string;
   demo?: string;
+  image: string;
+  imageCaption: string;
   icon: LucideIcon;
   accent: string;
 }
@@ -66,6 +74,8 @@ export const PROJECTS: Project[] = [
     ],
     tech: ['FastAPI', 'Python', 'React', 'Multi-Agent', 'Vector Search', 'Git Sandbox'],
     github: 'https://github.com/siddhardhram/Agentix.git',
+    image: agentixImg,
+    imageCaption: 'End-to-end flow: ticket triage → vector search → sandboxed patch & test → human audit approval.',
     icon: Bot,
     accent: 'from-cyan-500/12 via-blue-500/5 to-transparent',
   },
@@ -102,6 +112,8 @@ export const PROJECTS: Project[] = [
     ],
     tech: ['Python', 'Levenshtein', 'Jaccard', 'Fuzzy Matching', 'Rule Scoring'],
     github: 'https://github.com/siddhardhram/amazon-ml-entity-resolver.git',
+    image: amazonMlImg,
+    imageCaption: 'Multi-region noisy records filtered through fuzzy blocking into matched entities (0.92 F0.5).',
     icon: Target,
     accent: 'from-amber-500/12 via-orange-500/5 to-transparent',
   },
@@ -137,7 +149,10 @@ export const PROJECTS: Project[] = [
       },
     ],
     tech: ['Python', 'CP-SAT', 'Genetic Algorithms', 'React', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/siddhardhram/timetable-server',
+    github: 'https://github.com/siddhardhram/Timetable_server.git',
+    demo: 'https://timetable-server-beta.vercel.app',
+    image: timetableImg,
+    imageCaption: 'Overlapping schedule conflicts resolved by the CP-SAT + genetic solver into a clean weekly grid.',
     icon: Calendar,
     accent: 'from-emerald-500/12 via-teal-500/5 to-transparent',
   },
@@ -174,6 +189,8 @@ export const PROJECTS: Project[] = [
     ],
     tech: ['Next.js', 'Node.js', 'Express.js', 'WebSockets', 'Redis', 'Docker'],
     github: 'https://github.com/siddhardhram',
+    image: nebulaSketchImg,
+    imageCaption: 'Live multiplayer canvas synchronizing concurrent strokes under 100ms via WebSockets.',
     icon: Layers,
     accent: 'from-purple-500/12 via-indigo-500/5 to-transparent',
   },
@@ -206,6 +223,8 @@ export const PROJECTS: Project[] = [
     ],
     tech: ['Python', 'XGBoost', 'Random Forest', 'Flask', 'SHAP', 'Scikit-learn'],
     github: 'https://github.com/siddhardhram',
+    image: agriyieldImg,
+    imageCaption: 'Weather & soil inputs feeding yield forecast curves paired with SHAP feature-importance bars.',
     icon: Cpu,
     accent: 'from-blue-500/12 via-cyan-500/5 to-transparent',
   },
@@ -238,6 +257,8 @@ export const PROJECTS: Project[] = [
     ],
     tech: ['React', 'IndexedDB', 'QR Code', 'Encryption', 'PWA'],
     github: 'https://github.com/siddhardhram/offlinepayment',
+    image: offlinePaymentImg,
+    imageCaption: 'Offline QR handshake with locally encrypted IndexedDB storage and automatic cloud sync.',
     icon: Globe,
     accent: 'from-neutral-500/10 via-neutral-400/5 to-transparent',
   },

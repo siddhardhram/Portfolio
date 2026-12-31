@@ -82,9 +82,21 @@ const ProjectDetailPage = () => {
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white mb-3">
             <LuminousType>{project.title}</LuminousType>
           </h1>
-          <p className="text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
             {project.shortSummary}
           </p>
+
+          {/* Explainable Architecture Preview */}
+          <figure className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10 bg-[#090b0f]">
+            <img
+              src={project.image}
+              alt={`${project.title} architecture diagram`}
+              className="w-full aspect-[16/9] object-cover"
+            />
+            <figcaption className="px-4 py-2.5 text-[11px] font-mono text-neutral-400 border-t border-white/[0.08] bg-neutral-950/90">
+              {project.imageCaption}
+            </figcaption>
+          </figure>
         </motion.header>
 
         {/* Overview */}
