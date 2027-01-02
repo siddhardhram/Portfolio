@@ -32,7 +32,7 @@ const ACHIEVEMENTS: Achievement[] = [
     title: 'SAMAGRA 2026 Winner',
     organization: 'SRKR Innovation Conclave',
     metric: '1st Place · ₹2,000',
-    summary: 'AI Timetable Generator cutting scheduling conflicts by 90%.',
+    summary: 'Timetable Generator cutting scheduling conflicts by 90%.',
     link: 'https://github.com/siddhardhram/Timetable_server.git',
     icon: Trophy,
     badgeColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',

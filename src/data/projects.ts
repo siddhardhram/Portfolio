@@ -120,13 +120,13 @@ export const PROJECTS: Project[] = [
   {
     id: 'timetable-system',
     index: '03',
-    title: 'AI Timetable Generator',
+    title: 'Timetable Generator',
     subtitle: 'SIH 2025 · 1st Prize SAMAGRA 2026',
     shortSummary:
       'Hybrid CP-SAT and genetic algorithm scheduling engine that reduced institutional conflicts by 90%, paired with role-based React dashboards.',
     overview:
       'Developed for Smart India Hackathon (SIH 2025) and awarded 1st Prize at Innovation Conclave, SAMAGRA 2026, this platform replaces manual academic timetabling with a hybrid optimization engine. It combines constraint satisfaction (Google OR-Tools CP-SAT) with heuristic genetic algorithms to eliminate faculty, room, and batch overlaps while serving role-based dashboards for admins, faculty, and students.',
-    category: 'AI & Agentic Systems',
+    category: 'Full Stack & Web',
     status: 'Winner 2026',
     statusColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
     metric: '90% Conflict Drop',
